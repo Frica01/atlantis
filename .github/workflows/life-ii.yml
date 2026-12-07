@@ -1,0 +1,43 @@
+name: ATLANTIS LIFE II (isolated browser)
+on:
+  push:
+    branches: [experiment/life-ii]
+    paths: ['.github/workflows/life-ii.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Frozen asset build and original gates
+        run: |
+          mkdir -p life-ii-evidence
+          python3 build.py
+          node tests/core.cjs
+          python3 tests/verify.py
+          node tests/cache.cjs
+          cp dist/release.json life-ii-evidence/release.json
+      - name: Actual software WebGL2 and touch smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          chrome="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          "$chrome" --version | tee life-ii-evidence/browser-version.log
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory dist > life-ii-evidence/http.log 2>&1 &
+          server=$!
+          "$chrome" --headless=new --no-sandbox --disable-dev-shm-usage --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --remote-debugging-port=9222 --user-data-dir="$RUNNER_TEMP/life-chrome" --no-first-run --no-default-browser-check about:blank > life-ii-evidence/chrome.log 2>&1 &
+          browser=$!
+          trap 'kill "$browser" "$server" 2>/dev/null || true' EXIT
+          node tests/life-ii-browser.cjs life-ii-evidence | tee life-ii-evidence/browser-test.log
+      - name: Return actual evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlantis-life-ii-${{ github.run_id }}-${{ github.run_attempt }}
+          path: life-ii-evidence/
+          retention-days: 7
+          if-no-files-found: error
