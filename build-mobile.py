@@ -31,6 +31,8 @@ def patch_render(s):
  s=once(s,"if(activeDraw){draw();if(dayAuto)dayNext=performance.now()+150;}","if(activeDraw)draw();")
  s=once(s,"setFalls(true);setLife(true);ensureScene(C.width,C.height);","setFalls(true);setLife(true);setPlaying(true);setFallsPlaying(true);setLifePlaying(true);ensureScene(C.width,C.height);")
  s=once(s,"dayHour,dayAuto,dayOverride,daySeconds,life,lifeTime,lifePlaying,","dayHour,dayAuto,dayOverride,daySeconds,natureTicks,life,lifeTime,lifePlaying,")
+ # CLARITY I: expose actual renderer and render-target dimensions, no telemetry.
+ s=once(s,"window.qa={rogue:","window.qa={display:()=>({canvas:[C.width,C.height],drawingBuffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],sceneTarget:[sceneW,sceneH],samples:gl.getParameter(gl.SAMPLES),antialias:gl.getContextAttributes().antialias,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),mode:mobile.quality.mode}),rogue:")
  return s
 
 def controls(s):
@@ -45,7 +47,7 @@ def controls(s):
  out=[];used=set()
  for title,keys in groups:
   ks=keys.split();used.update(ks);items=''.join(by[k] for k in ks)
-  if title=='画面与显示':items='<label>画质 <select id="qualityMode"><option value="auto">自动（流畅优先）</option><option value="smooth">流畅</option><option value="balanced">均衡</option><option value="high">高清</option></select></label><span id="qualityInfo"></span><button id="full">全屏 / 横屏</button>'+items
+  if title=='画面与显示':items='<label>画质 <select id="qualityMode"><option value="auto">自动（流畅优先）</option><option value="smooth">流畅</option><option value="balanced">均衡</option><option value="high">高清（手机）</option><option value="desktop">电脑高清（最高207万像素）</option></select></label><span id="qualityInfo"></span><button id="full">全屏 / 横屏</button>'+items
   out.append('<details><summary>'+title+'</summary><div class="controls">'+items+'</div></details>')
  require(used==set(by),f'missing controls {set(by)-used}')
  out.append('<details><summary>离线与关于</summary><div class="controls"><button id="offlinePrepare">准备离线资源</button><span id="cacheStatus">缓存服务初始化中…</span><a id="licensesLink" href="licenses/credits.html">素材及许可证</a></div></details>')
