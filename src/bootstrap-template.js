@@ -1,0 +1,10 @@
+/* Start one local engine chain only; the service worker is optional. */
+(async()=>{'use strict';const RELEASE=__RELEASE__, SCRIPTS=__SCRIPTS__, $=id=>document.getElementById(id);let reg=null,offlineBusy=false;
+function load(p){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=p;s.onload=resolve;s.onerror=()=>reject(Error('资源载入失败 '+p));document.head.append(s)})}
+function controller(){return navigator.serviceWorker?.controller;}
+async function message(type){const worker=controller();if(!worker)throw Error('缓存服务未就绪，请刷新页面');return new Promise((resolve,reject)=>{const ch=new MessageChannel(),id=setTimeout(()=>{ch.port1.close();reject(Error('缓存请求超时'))},120000);ch.port1.onmessage=e=>{clearTimeout(id);ch.port1.close();e.data?.ok?resolve(e.data):reject(Error(e.data?.error||'缓存失败'))};worker.postMessage({type,release:RELEASE},[ch.port2])});}
+async function cache(fill){if(offlineBusy)return;offlineBusy=true;$('offlinePrepare').disabled=true;try{const r=await message(fill?'cache-prepare':'cache-status');$('cacheStatus').textContent=r.complete?'核心资源已缓存 · 可离线观景（声音须先播放缓存）':`核心资源 ${r.cached}/${r.total} · 可手动准备离线`;}catch(e){$('cacheStatus').textContent=e.message;}finally{offlineBusy=false;$('offlinePrepare').disabled=false;}}
+$('offlinePrepare').onclick=()=>cache(true);
+try{if('serviceWorker' in navigator&&isSecureContext){const registration=navigator.serviceWorker.register('./sw.js',{scope:'./'});reg=await Promise.race([registration,new Promise(r=>setTimeout(()=>r(null),1800))]);if(!controller())await Promise.race([new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true})),new Promise(r=>setTimeout(r,1200))]);}else{$('cacheStatus').textContent='当前浏览器不支持离线缓存';}}catch(e){$('cacheStatus').textContent='缓存不可用，仍可在线进入';}
+try{for(const p of SCRIPTS)await load(p);let started=performance.now();function check(){if(document.body.dataset.mobileReady==='true'){cache(true);return;}if(performance.now()-started<120000)requestAnimationFrame(check);}check();}catch(e){$('loadingText').textContent=e.message;$('retry').hidden=false;$('retry').onclick=()=>location.reload();}
+})();

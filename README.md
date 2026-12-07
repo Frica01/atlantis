@@ -1,2 +1,8 @@
-# atlantis
-Atlantis · A Living Island World
+# ATLANTIS · 掌中世界
+Mobile-first static island preview, reconstructed from locked runtime bytes. No backend, no external runtime CDN, no account data.
+
+`python3 build.py` builds `dist/` from the 13 immutable source chunks. Run `node tests/core.cjs`, `python3 tests/verify.py`, `node tests/cache.cjs`. Python standard library and Node 20+; no dependency downloads. Serve `dist/` over HTTP on localhost or HTTPS on Pages. To rebuild, use an empty output directory. The build retains the existing native character and world rendering, and adds responsive controls and bounded dynamic resolution. Real Android compatibility, continuous GPU performance, and contact quality remain open; this is a preview candidate, not a finished game.
+
+Pages: configure Settings → Pages → GitHub Actions. Push to main to validate and automatically publish; the deployment job requires the validation job to pass. Other branches do not publish. The workflow can also be dispatched manually from main. Only dist is uploaded to Pages. PWA cache is optional, quota-dependent, uses SHA256 addressed URLs; audio remains on demand. Existing unchanged hashed resources can be reused. Browser eviction is possible. Fullscreen/orientation availability depends on the browser.
+
+Attribution: Babylon.js 9.38.1 and loaders (Apache-2.0; original license and notices in generated site), KayKit Rogue (CC0), Quaternius Stylized Nature assets (CC0; original notice in src/Quaternius-CC0.txt). Terrain, original scene geometry and synthesized PCM belong to this creative project. Public access does not assign a blanket open-source license to original project work. Generated Credits links to the full retained notices. Historical development evidence remains separate from public runtime.

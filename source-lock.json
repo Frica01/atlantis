@@ -1,0 +1,86 @@
+{
+  "source_sha256": "dd86876e695c501da47931bd949b3609c2e4093ac3178b111d80e39b0e90a4fd",
+  "source_bytes": 19354302,
+  "raw_sha256": "1964ad2db739670df82ec219ba3db3d966bef2a1f4bfc44b2f4ba846366ab043",
+  "raw_bytes": 43438333,
+  "parts": [
+    {
+      "path": "source/polish-00.gz.part",
+      "bytes": 1572864,
+      "sha256": "6234084664c8c63e1523b352d2654a49c65668984c7d870d7a153c255e70f4e0",
+      "git_sha": "bec002199f2bdb6328f3fef63b9b003f59428cac"
+    },
+    {
+      "path": "source/polish-01.gz.part",
+      "bytes": 1572864,
+      "sha256": "63399c58041eb17d96fc7f111f5192705937e0e70a74be650b07e794fbc604c9",
+      "git_sha": "1600e9acb8ed8b9e8c53a2030cd1c3198387f248"
+    },
+    {
+      "path": "source/polish-02.gz.part",
+      "bytes": 1572864,
+      "sha256": "237b78cf1c8e75d3f03fb69fc5b35a938467db903a490639717715abd36a70b9",
+      "git_sha": "db9498a2af2161912e6f56e885530264a874347a"
+    },
+    {
+      "path": "source/polish-03.gz.part",
+      "bytes": 1572864,
+      "sha256": "92521a924cdec2b15f6a63bac0f5ee9345738dc87877e7fd14ad077b57795780",
+      "git_sha": "5f4508351a6c7aba491570169ebbe3f334ef4672"
+    },
+    {
+      "path": "source/polish-04.gz.part",
+      "bytes": 1572864,
+      "sha256": "10eb46dc05f352239d74668a85ed8b162a8ce81dc95b8326d3aac74e011ee5ef",
+      "git_sha": "ed5f2d9c2cd00fcced3014ad2df332704f675618"
+    },
+    {
+      "path": "source/polish-05.gz.part",
+      "bytes": 1572864,
+      "sha256": "a3eae5e9eba2c379149f1e6925db86525db92eb53afbe731bce51df0e98eb4d6",
+      "git_sha": "b5c46ed78340dced40cf39f287bed59111267528"
+    },
+    {
+      "path": "source/polish-06.gz.part",
+      "bytes": 1572864,
+      "sha256": "ee23ee7583b608fedd61c82d13745e5126e69e1d658587a135d7e8a28889c7a2",
+      "git_sha": "319fd87a9a0e984e3a5ec835d0cc8cc6840349ed"
+    },
+    {
+      "path": "source/polish-07.gz.part",
+      "bytes": 1572864,
+      "sha256": "9a5bd722f7ff736e86cd1885e5087092d23e995f657d9b359629da9385834e36",
+      "git_sha": "31c293d53d7af0c152880c1e6773f8225915d156"
+    },
+    {
+      "path": "source/polish-08.gz.part",
+      "bytes": 1572864,
+      "sha256": "91860223fafd2e903e98ca75467aefbb95ef570fcdb7d222659dbb85e32a112c",
+      "git_sha": "1016d59a65905c0b7099e60d7b9b69a6c616c5e3"
+    },
+    {
+      "path": "source/polish-09.gz.part",
+      "bytes": 1572864,
+      "sha256": "db8bb6345d1e9fd7773f49f983ccfff6cea5a4c2fd064fc616ff68934ecceca3",
+      "git_sha": "24f121523ad0b76a1b2b89aa0551bd9455a2855f"
+    },
+    {
+      "path": "source/polish-10.gz.part",
+      "bytes": 1572864,
+      "sha256": "0dc52cb710982c84bc24c01d4c322087077450b8c9098ab6869841b53814cc28",
+      "git_sha": "e9056ba20f78352266bdfd8b508e192cdff43ad4"
+    },
+    {
+      "path": "source/polish-11.gz.part",
+      "bytes": 1572864,
+      "sha256": "5bfa9841bb71fe9da8ad8b7ebc2e2fd81055776d8dcccc993b41bbde37bf06eb",
+      "git_sha": "57b2d5657e88a2a01ae629284d52be8e9d0a40b5"
+    },
+    {
+      "path": "source/polish-12.gz.part",
+      "bytes": 479934,
+      "sha256": "925167a1bd000b530b77bff1e07f8917b7130fbeda2be2f7fe6035d2f52ac6a2",
+      "git_sha": "b4836b626a857552e8f3af3339f7f6985d9d49e9"
+    }
+  ]
+}

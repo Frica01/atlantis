@@ -1,0 +1,4 @@
+'use strict';const assert=require('node:assert/strict'),m=require('../src/mobile-core.js');let count=0;
+for(const [w,h] of [[844,390],[390,844],[1280,720],[320,180],[1920,1080],[1,1]])for(const b of [70000,140000,240000,320000,690000])for(const d of [1,2,3]){const [x,y]=m.size(w,h,d,b);assert(x*y<=b&&x<=1600&&y<=1100&&x>0&&y>0);count++;}
+assert.deepEqual(m.vector(1,1,50),{x:0,y:0});assert.equal(m.vector(100,0,50).x,1);assert.equal(m.vector(0,-100,50).y,1);assert(Math.hypot(...Object.values(m.vector(100,100,50)))<=1.000001);count+=4;
+const q=m.adaptive();let t=0;for(let i=0;i<800;i++)q.sample(t+=60,true);assert.equal(q.budget,70000);for(let i=0;i<6500;i++)q.sample(t+=16,true);assert.equal(q.budget,240000);q.set('high');for(let i=0;i<500;i++)q.sample(t+=90,true);assert.equal(q.budget,690000);q.set('auto');assert.equal(q.budget,140000);for(let i=0;i<500;i++)q.sample(t+=100,false);assert.equal(q.budget,140000);count+=5;console.log('core checks:',count);
