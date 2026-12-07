@@ -31,6 +31,11 @@ def patch_render(s):
  s=once(s,"if(activeDraw){draw();if(dayAuto)dayNext=performance.now()+150;}","if(activeDraw)draw();")
  s=once(s,"setFalls(true);setLife(true);ensureScene(C.width,C.height);","setFalls(true);setLife(true);setPlaying(true);setFallsPlaying(true);setLifePlaying(true);ensureScene(C.width,C.height);")
  s=once(s,"dayHour,dayAuto,dayOverride,daySeconds,life,lifeTime,lifePlaying,","dayHour,dayAuto,dayOverride,daySeconds,natureTicks,life,lifeTime,lifePlaying,")
+ # LIFE II diagnostic only: lock actual pose, isolate the original cape, retain the original camera.
+ s=once(s,"function updateRogue(moving,dt=1/60)","let diagnosticHold=false,diagnosticCape=true;function updateRogue(moving,dt=1/60)")
+ s=once(s,"if(b.rogue&&(!walkOn||!rogueActive||!rogue||rogueFailure))continue;","if(b.rogue&&(!walkOn||!rogueActive||!rogue||rogueFailure||(!diagnosticCape&&b.record.name==='Rogue_Cape')))continue;")
+ s=once(s,"function walkTick(now){if(!walkOn)","function walkTick(now){if(diagnosticHold){wlast=null;return;}if(!walkOn)")
+ s=once(s,"walk:{camera:()=>walkCamInfo,enter:enterWalk","""walk:{camera:()=>walkCamInfo,diagnostic:(hold,show,angle)=>{if(!walkOn||!rogueActive||!rogue)throw Error('native character unavailable');diagnosticHold=!!hold;diagnosticCape=!!show;if(Number.isFinite(angle))yaw=angle;shadowReady=false;sceneKey='';dirty=true;draw();return {hold:diagnosticHold,cape:diagnosticCape,yaw,records:rogue.records.map(r=>({name:r.name,vertices:r.vertex.length/11,triangles:r.indices.length/3}))};},enter:enterWalk""")
  return s
 
 def controls(s):
