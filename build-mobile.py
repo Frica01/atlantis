@@ -24,6 +24,13 @@ def patch_render(s):
  s=once(s,"document.getElementById('rogueToggle').disabled=false;if(walkOn)updateRogue(false);dirty=true;", "document.getElementById('rogueToggle').disabled=false;if(walkOn)updateRogue(false);dirty=true;window.AtlantisMobile.ready();")
  s=once(s,"document.getElementById('rogueToggle').textContent='Rogue 载入失败 · 代理';", "document.getElementById('rogueToggle').textContent='Rogue 载入失败 · 代理';window.AtlantisMobile.ready(true);")
  s=once(s,"ro.disconnect();gl.bindVertexArray(null);", "ro.disconnect();mobile.resize=null;mobile.reset();gl.bindVertexArray(null);")
+ # LIFE I: preserve shader/asset bytes; advance ambient effects at a bounded 15 Hz.
+ s=once(s,"if(now<dayNext)return;if(dayLast!==null)setDay(dayHour+24*(now-dayLast)/(daySeconds*1000));dayLast=now;","if(now<dayNext)return;if(dayLast!==null)setDay(dayHour+24*(now-dayLast)/(daySeconds*1000));dayLast=now;dayNext=now+150;")
+ s=once(s,"let raf;function loop(now){if(dead)return;walkTick(now);dayTick(now);","let raf,natureNext=0,natureTicks=0;function loop(now){if(dead)return;if(document.hidden){lastTick=fallsTick=lifeTick=wlast=dayLast=null;natureNext=0;raf=requestAnimationFrame(loop);return;}walkTick(now);dayTick(now);")
+ s=once(s,"if(playing&&mode===1){if(lastTick!==null)tm=refined?tm+Math.min(1.,(now-lastTick)/1000):(tm+Math.min(.10,(now-lastTick)/1000))%12;dirty=true;}lastTick=now;if(fallsPlaying&&fallsDetail){if(fallsTick!==null)fallsTime+=Math.min(1.,(now-fallsTick)/1000);dirty=true;}fallsTick=now;if(lifePlaying&&life){if(lifeTick!==null)setLifeTime(lifeTime+Math.min(1.,(now-lifeTick)/1000));}lifeTick=now;","if(now>=natureNext){natureNext=now+1000/15;let animated=false;if(playing&&mode===1){if(lastTick!==null)tm=refined?tm+Math.min(.15,(now-lastTick)/1000):(tm+Math.min(.15,(now-lastTick)/1000))%12;dirty=true;animated=true;}lastTick=now;if(fallsPlaying&&fallsDetail){if(fallsTick!==null)fallsTime+=Math.min(.15,(now-fallsTick)/1000);dirty=true;animated=true;}fallsTick=now;if(lifePlaying&&life){if(lifeTick!==null)setLifeTime(lifeTime+Math.min(.15,(now-lifeTick)/1000));animated=true;}lifeTick=now;if(animated)natureTicks++;}")
+ s=once(s,"if(activeDraw){draw();if(dayAuto)dayNext=performance.now()+150;}","if(activeDraw)draw();")
+ s=once(s,"setFalls(true);setLife(true);ensureScene(C.width,C.height);","setFalls(true);setLife(true);setPlaying(true);setFallsPlaying(true);setLifePlaying(true);ensureScene(C.width,C.height);")
+ s=once(s,"dayHour,dayAuto,dayOverride,daySeconds,life,lifeTime,lifePlaying,","dayHour,dayAuto,dayOverride,daySeconds,natureTicks,life,lifeTime,lifePlaying,")
  return s
 
 def controls(s):
