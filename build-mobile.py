@@ -33,6 +33,14 @@ def patch_render(s):
  s=once(s,"dayHour,dayAuto,dayOverride,daySeconds,life,lifeTime,lifePlaying,","dayHour,dayAuto,dayOverride,daySeconds,natureTicks,life,lifeTime,lifePlaying,")
  # CLARITY I: expose actual renderer and render-target dimensions, no telemetry.
  s=once(s,"window.qa={rogue:","window.qa={display:()=>({canvas:[C.width,C.height],drawingBuffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],sceneTarget:[sceneW,sceneH],samples:gl.getParameter(gl.SAMPLES),antialias:gl.getContextAttributes().antialias,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),mode:mobile.quality.mode}),rogue:")
+ # CLARITY II release: only adopted desktop texture filtering. Preserve original capture, shaders and mobile path.
+ s=once(s,"const sceneColor=track(", """const worldTextureCount=tex.length,afExt=gl.getExtension('EXT_texture_filter_anisotropic'),afMax=afExt?gl.getParameter(afExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT):1;let afApplied=1,clarityOverride=null;
+function clarityMode(){return mobile.quality.mode==='desktop'?(clarityOverride||'B'):'A';}
+function updateFiltering(){const target=afExt&&clarityMode()==='B'?Math.min(8,afMax):1;if(target===afApplied)return;const prev=gl.getParameter(gl.ACTIVE_TEXTURE);gl.activeTexture(gl.TEXTURE0);const bound=gl.getParameter(gl.TEXTURE_BINDING_2D);for(const t of tex.slice(0,worldTextureCount)){gl.bindTexture(gl.TEXTURE_2D,t.id);gl.texParameterf(gl.TEXTURE_2D,afExt.TEXTURE_MAX_ANISOTROPY_EXT,target);}gl.bindTexture(gl.TEXTURE_2D,bound);gl.activeTexture(prev);afApplied=target;sceneKey='';}
+function clarityState(){let applied=[];if(afExt){const prev=gl.getParameter(gl.ACTIVE_TEXTURE);gl.activeTexture(gl.TEXTURE0);const bound=gl.getParameter(gl.TEXTURE_BINDING_2D);for(const t of tex.slice(0,worldTextureCount)){gl.bindTexture(gl.TEXTURE_2D,t.id);applied.push(gl.getTexParameter(gl.TEXTURE_2D,afExt.TEXTURE_MAX_ANISOTROPY_EXT));}gl.bindTexture(gl.TEXTURE_2D,bound);gl.activeTexture(prev);}return {mode:clarityMode(),afMax,afApplied,applied,worldTextureCount,captureSamples:0,extraBytes:0,postProcessing:false};}
+const sceneColor=track(""")
+ s=once(s,"function draw(){if(dead)return;gl.useProgram(program);","function draw(){if(dead)return;updateFiltering();gl.useProgram(program);")
+ s=once(s,"window.qa={display:","window.qa={clarity:{state:clarityState,set:v=>{if(v!==null&&!['A','B'].includes(v))throw Error('clarity mode');clarityOverride=v;sceneKey='';dirty=true;draw();return clarityState();}},display:")
  return s
 
 def controls(s):
